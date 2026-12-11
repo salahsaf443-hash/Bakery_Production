@@ -1,0 +1,73 @@
+CS212 - Data Structures | Project Test Cases
+Project: Bakery Production Management System (C++)
+Required Categories Covered: Normal, Empty State, Boundary & Single Item, Invalid Data, Integration & Sorting
+
+----------------------------------------------------------------------
+TC-01: Normal Operation (Add Order, Search in BST, Bake to Stack)
+- Steps / Input:
+  1. Choose [6] Place New Order -> Order No: 101, Recipe ID: 1 (Croissant)
+  2. Choose [7] Search Order by Number -> Order No: 101
+  3. Choose [10] Bake Next Order -> Baker Name: Omar
+  4. Choose [11] View Oven
+- Expected Output:
+  - Order #101 added to BST (status: Waiting) and Queue.
+  - Search finds Order #101 with status "Waiting".
+  - Order #101 dequeued from Queue, status updated to "Finished" in BST, and pushed to Stack with baker "Omar".
+- Actual Output: Matches expected behavior.
+- Status: PASS
+- Screenshot: tc01_normal_order_bake.png
+
+----------------------------------------------------------------------
+TC-02: Empty State Handling (Queue & Stack Empty)
+- Steps / Input:
+  1. At startup (no orders placed), choose [10] Bake Next Order
+  2. Choose [12] Undo Last Finished Batch
+  3. Choose [9] BST Traversals (when BST is empty)
+- Expected Output:
+  - Safe messages displayed without crash/termination:
+    "No orders Waiting for ovens", "No finished batches to undo", "BST is empty".
+- Actual Output: Matches expected behavior.
+- Status: PASS
+- Screenshot: tc02_empty_state.png
+
+----------------------------------------------------------------------
+TC-03: Invalid Input & Non-Existent / Duplicate Keys
+- Steps / Input:
+  1. Enter non-numeric menu choice: abc
+  2. Choose [7] Search Order by Number -> enter non-existent ID: 999
+  3. Choose [6] Place New Order -> enter duplicate Order No (e.g., 101) or invalid Recipe ID (e.g., 99)
+- Expected Output:
+  - readInt() recovers from non-numeric input and prompts again.
+  - Non-existent order shows "Order not found".
+  - Duplicate/invalid order or missing recipe is rejected safely.
+- Actual Output: Matches expected behavior.
+- Status: PASS
+- Screenshot: tc03_invalid_input.png
+
+----------------------------------------------------------------------
+TC-04: Boundary & Single-Item Operations
+- Steps / Input:
+  1. Place a single order (e.g., Order No: 101, Recipe ID: 1)
+  2. View oven [11] (single item in Queue) and search [7] (single node/root in BST)
+  3. Cancel/delete [8] Order #101 so structures return to empty state
+  4. Note fixed array capacity limit (n = 100) for Stack and Queue
+- Expected Output:
+  - Single-item display, lookup, and deletion work cleanly; Queue resets (front = rear = -1) and BST becomes empty.
+- Actual Output: Matches expected behavior.
+- Status: PASS
+- Screenshot: tc04_single_item_boundary.png
+
+----------------------------------------------------------------------
+TC-05: Integration (Bake -> Undo -> Verify) & Sorting Recipes
+- Steps / Input:
+  1. Choose [5] Sort Recipes by Name
+  2. Choose [6] Place New Order -> Order No: 102, Recipe ID: 2
+  3. Choose [10] Bake Next Order -> Baker Name: Salah
+  4. Choose [12] Undo Last Finished Batch
+  5. Choose [11] View Oven and [7] Search Order by Number -> 102
+- Expected Output:
+  - Recipes displayed sorted by name.
+  - Order #102 moves from Queue to Stack on Bake, then pops from Stack back to Queue on Undo with status returned to "Waiting" in BST.
+- Actual Output: Matches expected behavior.
+- Status: PASS
+- Screenshot: tc05_integration_and_sort.png
